@@ -204,6 +204,77 @@
       "icon": "https://skillre.github.io/dsh-plugin-market/icons/agnes-studio.svg"
     },
     {
+      "name": "@skillre/dsh-plugin-pen-mcp",
+      "title": {
+        "en": "Pen design canvas",
+        "zh": "Pen 设计画布"
+      },
+      "description": {
+        "en": "Read, design and save .pen app screens in the running Pen app from DSH; the seven pen tools appear while Pen is open.",
+        "zh": "在已打开的 Pen 应用里读取、设计和保存 .pen 应用界面。需要 Pen 处于运行状态；7 个 pen 工具以 mcp__pen__* 暴露。"
+      },
+      "author": "skillre",
+      "homepage": "https://github.com/skillre/dsh-plugin-pen-mcp#readme",
+      "repository": {
+        "url": "https://github.com/skillre/dsh-plugin-pen-mcp"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "deepseek-harness",
+          "dsh-plugin",
+          "cordis",
+          "mcp",
+          "pen",
+          "design",
+          "canvas"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.3",
+          "publishTimestamp": 1796295683,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796295150,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796294633,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1796294557,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/pen-mcp.svg"
+    },
+    {
       "name": "@skillre/dsh-plugin-skills-manager",
       "title": {
         "en": "Skills Manager",

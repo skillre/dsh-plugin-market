@@ -61,13 +61,25 @@ async function fetchJson(url) {
 }
 
 /** Discover every published package in the scope. */
+/**
+ * Every published package in the scope.
+ *
+ * This reads the owner's package list, NOT the search endpoint. Search is served
+ * from a separate index that lags the registry by minutes to hours, so a package
+ * published today can be missing from it — `@skillre/dsh-plugin-pen-mcp` was
+ * invisible to `/-/v1/search` for over an hour while `/-/user/skillre/package`
+ * already listed it. A discovery step that silently skips fresh releases is
+ * worse than no discovery at all.
+ */
 async function discoverPackages() {
-  const url = `${REGISTRY}/-/v1/search?text=${encodeURIComponent(PREFIX)}&size=250`
-  const body = await fetchJson(url)
-  return (body.objects ?? [])
-    .map((object) => object.package)
-    .filter((pkg) => typeof pkg?.name === 'string' && pkg.name.startsWith(PREFIX))
-    .map((pkg) => pkg.name)
+  const owner = PREFIX.replace(/^@/, '').split('/')[0]
+  const body = await fetchJson(`${REGISTRY}/-/user/${encodeURIComponent(owner)}/package`)
+  if (body === null || typeof body !== 'object') {
+    throw new Error(`the registry returned no package list for ${owner}`)
+  }
+  return Object.keys(body)
+    .filter((name) => name.startsWith(PREFIX))
+    .sort()
 }
 
 /** Versions of one package that a consumer can actually install. */
