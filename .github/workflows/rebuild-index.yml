@@ -5,12 +5,18 @@ name: Rebuild market index
 # anything, and no cross-repository token is needed.
 
 on:
+  # The reliable trigger: a plugin's release workflow dispatches this as soon as
+  # it has published.
+  repository_dispatch:
+    types: [npm-release]
+
+  # Best effort. This repository's cron has never actually fired — a dedicated
+  # probe did not run eleven minutes after its scheduled minute, and the index
+  # workflow had zero scheduled runs in fifteen hours across three different cron
+  # expressions. Kept as a fallback, not relied on.
   schedule:
-    - cron: '17 * * * *' # hourly, at :17
-    # GitHub drops scheduled runs under load, and the drop rate climbs with the
-    # frequency. A 6-minute cron was accepted but never fired in 13 hours.
-    # Hourly is the fastest interval that reliably runs; trigger by hand
-    # (gh workflow run rebuild-index.yml) when a release must appear sooner.
+    - cron: '17 * * * *'
+
   workflow_dispatch:
 
 permissions:
