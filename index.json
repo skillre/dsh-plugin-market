@@ -54,50 +54,154 @@
           "zh": "组合"
         }
       }
-    },
-    "sortKeys": {}
+    }
   },
   "plugins": [
     {
-      "name": "@skillre/dsh-plugin-tavily-firecrawl",
+      "name": "@skillre/dsh-plugin-agnes-studio",
       "title": {
-        "en": "Tavily Search + Firecrawl Fetch",
-        "zh": "Tavily 搜索 + Firecrawl 抓取"
+        "en": "Agnes Studio",
+        "zh": "Agnes 工作室"
       },
       "description": {
-        "en": "Swaps DSH web search and page fetch onto Tavily and Firecrawl, with a multi-key pool that rotates past rate limits.",
-        "zh": "把 DSH 的联网搜索与网页抓取换成 Tavily 和 Firecrawl，多密钥池自动轮询，绕过单账号限流。"
+        "en": "Generate images and video with Agnes' free models, from a sidebar panel or the agnes_image / agnes_video session tools.",
+        "zh": "用 Agnes 免费模型生成图片和视频：侧栏看板里调参数出图出片，会话里还能直接调用 agnes_image 与 agnes_video 工具。"
       },
-      "icon": "https://skillre.github.io/dsh-plugin-market/icons/tavily-firecrawl.svg",
       "author": "skillre",
-      "homepage": "https://github.com/skillre/dsh-plugin-tavily-firecrawl#readme",
+      "homepage": "https://github.com/skillre/dsh-plugin-agnes-studio#readme",
       "repository": {
-        "url": "https://github.com/skillre/dsh-plugin-tavily-firecrawl"
+        "url": "https://github.com/skillre/dsh-plugin-agnes-studio"
       },
       "metadata": {
-        "category": "integration",
+        "category": "ui",
         "keywords": [
           "deepseek-harness",
           "dsh-plugin",
-          "cordis"
+          "cordis",
+          "agnes",
+          "image-generation",
+          "video-generation",
+          "生图",
+          "生视频",
+          "AI绘画"
         ],
         "labels": [
-          "host"
+          "host",
+          "client"
         ],
         "sortKeys": {}
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1794147895,
+          "version": "0.7.0",
+          "publishTimestamp": 1794550486,
           "source": {
             "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
+        },
+        {
+          "version": "0.6.0",
+          "publishTimestamp": 1794527268,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.5.1",
+          "publishTimestamp": 1794478191,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1794458196,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1794439797,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "publishTimestamp": 1794415180,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1794413142,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1794406649,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1794392098,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1794373358,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1794373280,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
         }
-      ]
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/agnes-studio.svg"
     },
     {
       "name": "@skillre/dsh-plugin-skills-manager",
@@ -109,7 +213,6 @@
         "en": "Discover, install, check and update DSH skills, with safe removal and restorable backups.",
         "zh": "检索、安装、检查和更新 DSH 技能，支持安全删除与备份恢复。"
       },
-      "icon": "https://skillre.github.io/dsh-plugin-market/icons/skills-manager.svg",
       "author": "skillre",
       "homepage": "https://github.com/skillre/dsh-plugin-skills-manager#readme",
       "repository": {
@@ -168,8 +271,17 @@
           "engines": {
             "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1794120289,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
         }
-      ]
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/skills-manager.svg"
     },
     {
       "name": "@skillre/dsh-plugin-sticky-wall",
@@ -181,7 +293,6 @@
         "en": "A sticky-note wall in the DSH sidebar where every note is a real Markdown file you can drag, tidy and open anywhere.",
         "zh": "DSH 侧栏便签墙：每张便签都是一个真正的 Markdown 文件，随手记录、拖动摆放、一键整理。"
       },
-      "icon": "https://skillre.github.io/dsh-plugin-market/icons/sticky-wall.svg",
       "author": "skillre",
       "homepage": "https://github.com/skillre/dsh-plugin-sticky-wall#readme",
       "repository": {
@@ -403,8 +514,66 @@
           "engines": {
             "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1794022947,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
         }
-      ]
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/sticky-wall.svg"
+    },
+    {
+      "name": "@skillre/dsh-plugin-tavily-firecrawl",
+      "title": {
+        "en": "Tavily Search + Firecrawl Fetch",
+        "zh": "Tavily 搜索 + Firecrawl 抓取"
+      },
+      "description": {
+        "en": "Swaps DSH web search and page fetch onto Tavily and Firecrawl, with a multi-key pool that rotates past rate limits.",
+        "zh": "把 DSH 的联网搜索与网页抓取换成 Tavily 和 Firecrawl，多密钥池自动轮询，绕过单账号限流。"
+      },
+      "author": "skillre",
+      "homepage": "https://github.com/skillre/dsh-plugin-tavily-firecrawl#readme",
+      "repository": {
+        "url": "https://github.com/skillre/dsh-plugin-tavily-firecrawl"
+      },
+      "metadata": {
+        "category": "integration",
+        "keywords": [
+          "deepseek-harness",
+          "dsh-plugin",
+          "cordis"
+        ],
+        "labels": [
+          "host"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1794147895,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1794147838,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/tavily-firecrawl.svg"
     },
     {
       "name": "@skillre/dsh-plugin-work-dashboard",
@@ -416,7 +585,6 @@
         "en": "An operations board plus three bundled POC skills: read the ledger, export a form, submit colleague data as a Draft PR.",
         "zh": "侧栏运营看板 + 三个随包安装的 POC 技能：读台账、导出收集表单、把组员数据提交成 Draft PR。"
       },
-      "icon": "https://skillre.github.io/dsh-plugin-market/icons/work-dashboard.svg",
       "author": "skillre",
       "homepage": "https://github.com/skillre/dsh-plugin-work-dashboard#readme",
       "repository": {
@@ -441,6 +609,26 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.14.0",
+          "publishTimestamp": 1796139589,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.13.0",
+          "publishTimestamp": 1796120785,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
         {
           "version": "0.12.0",
           "publishTimestamp": 1795167094,
@@ -510,146 +698,17 @@
           "engines": {
             "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1794556505,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
         }
-      ]
-    },
-    {
-      "name": "@skillre/dsh-plugin-agnes-studio",
-      "title": {
-        "en": "Agnes Studio",
-        "zh": "Agnes 工作室"
-      },
-      "description": {
-        "en": "Generate images and video with Agnes' free models, from a sidebar panel or the agnes_image / agnes_video session tools.",
-        "zh": "用 Agnes 免费模型生成图片和视频：侧栏看板里调参数出图出片，会话里还能直接调用 agnes_image 与 agnes_video 工具。"
-      },
-      "icon": "https://skillre.github.io/dsh-plugin-market/icons/agnes-studio.svg",
-      "author": "skillre",
-      "homepage": "https://github.com/skillre/dsh-plugin-agnes-studio#readme",
-      "repository": {
-        "url": "https://github.com/skillre/dsh-plugin-agnes-studio"
-      },
-      "metadata": {
-        "category": "ui",
-        "keywords": [
-          "deepseek-harness",
-          "dsh-plugin",
-          "cordis",
-          "agnes",
-          "image-generation",
-          "video-generation",
-          "生图",
-          "生视频",
-          "AI绘画"
-        ],
-        "labels": [
-          "host",
-          "client"
-        ],
-        "sortKeys": {}
-      },
-      "versions": [
-        {
-          "version": "0.7.0",
-          "publishTimestamp": 1794550486,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.6.0",
-          "publishTimestamp": 1794527268,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.5.1",
-          "publishTimestamp": 1794478191,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.5.0",
-          "publishTimestamp": 1794458196,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.4.0",
-          "publishTimestamp": 1794439797,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.3.1",
-          "publishTimestamp": 1794415180,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.3.0",
-          "publishTimestamp": 1794413142,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.2.0",
-          "publishTimestamp": 1794406649,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1794392098,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        },
-        {
-          "version": "0.1.0",
-          "publishTimestamp": 1794373358,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
-          }
-        }
-      ]
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/work-dashboard.svg"
     }
   ]
 }
