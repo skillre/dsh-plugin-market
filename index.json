@@ -64,8 +64,8 @@
         "zh": "Agnes 工作室"
       },
       "description": {
-        "en": "Generate images and video with Agnes' free models, from a sidebar panel or the agnes_image / agnes_video session tools.",
-        "zh": "用 Agnes 免费模型生成图片和视频：侧栏看板里调参数出图出片，会话里还能直接调用 agnes_image 与 agnes_video 工具。"
+        "en": "Generate images and video with Agnes' free models from a sidebar panel or the agnes_image / agnes_video session tools, with a configurable model catalog in DSH Settings.",
+        "zh": "用 Agnes 免费模型生成图片和视频：侧栏看板里调参数出图出片，会话里直接调用 agnes_image 与 agnes_video 工具；模型目录可在 DSH 设置里配置。"
       },
       "author": "skillre",
       "homepage": "https://github.com/skillre/dsh-plugin-agnes-studio#readme",
@@ -92,6 +92,16 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.8.0",
+          "publishTimestamp": 1796645828,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
         {
           "version": "0.7.0",
           "publishTimestamp": 1794550486,
@@ -386,6 +396,16 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.11.0",
+          "publishTimestamp": 1796621057,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
         {
           "version": "0.10.0",
           "publishTimestamp": 1796610166,
