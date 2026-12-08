@@ -60,12 +60,12 @@
     {
       "name": "@skillre/dsh-plugin-agnes-studio",
       "title": {
-        "en": "Agnes Studio",
-        "zh": "Agnes 工作室"
+        "en": "Media Studio",
+        "zh": "多媒体工作室"
       },
       "description": {
-        "en": "Generate images and video with Agnes' free models from a sidebar panel or the agnes_image / agnes_video session tools, with a configurable model catalog in DSH Settings.",
-        "zh": "用 Agnes 免费模型生成图片和视频：侧栏看板里调参数出图出片，会话里直接调用 agnes_image 与 agnes_video 工具；模型目录可在 DSH 设置里配置。"
+        "en": "A general media studio: connect image/video providers (Agnes, Volcengine Ark, DashScope, OpenAI, Kling) in DSH Settings, generate from the sidebar panel or with the media_image / media_video tools, and let the agent configure providers through conversation.",
+        "zh": "通用多媒体工作室：在 DSH 设置里接入任意图像/视频供应商（Agnes、火山方舟、阿里百炼、OpenAI、可灵），侧栏调参出图出片，会话里用 media_image / media_video 生成，供应商与模型也能由 Agent 通过对话配置。"
       },
       "author": "skillre",
       "homepage": "https://github.com/skillre/dsh-plugin-agnes-studio#readme",
@@ -79,6 +79,8 @@
           "dsh-plugin",
           "cordis",
           "agnes",
+          "media-studio",
+          "provider",
           "image-generation",
           "video-generation",
           "生图",
@@ -92,6 +94,36 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.9.2",
+          "publishTimestamp": 1796657107,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.9.1",
+          "publishTimestamp": 1796656035,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.9.0",
+          "publishTimestamp": 1796652669,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
         {
           "version": "0.8.0",
           "publishTimestamp": 1796645828,
@@ -396,6 +428,46 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.14.0",
+          "publishTimestamp": 1796658135,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.13.0",
+          "publishTimestamp": 1796655275,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.11.1",
+          "publishTimestamp": 1796655141,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
+        {
+          "version": "0.12.0",
+          "publishTimestamp": 1796655065,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        },
         {
           "version": "0.11.0",
           "publishTimestamp": 1796621057,
