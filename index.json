@@ -256,6 +256,55 @@
       "icon": "https://skillre.github.io/dsh-plugin-market/icons/agnes-studio.svg"
     },
     {
+      "name": "@skillre/dsh-plugin-mind-map",
+      "title": {
+        "en": "Mind Map",
+        "zh": "思维导图"
+      },
+      "description": {
+        "en": "Mind maps: keep a map library in the DSH sidebar and shape a conversation into a tree on a wide canvas.",
+        "zh": "思维导图：在 DSH 右侧栏管理导图库，在宽画布上把对话里的想法整理成树。"
+      },
+      "author": "skillre",
+      "homepage": "https://github.com/skillre/dsh-plugin-mind-map#readme",
+      "repository": {
+        "url": "https://github.com/skillre/dsh-plugin-mind-map"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "deepseek-harness",
+          "dsh-plugin",
+          "cordis",
+          "mind-map",
+          "思维导图"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796872651,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1796872524,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/mind-map.svg"
+    },
+    {
       "name": "@skillre/dsh-plugin-pen-mcp",
       "title": {
         "en": "Pen design canvas",
