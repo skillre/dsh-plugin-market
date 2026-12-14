@@ -256,6 +256,58 @@
       "icon": "https://skillre.github.io/dsh-plugin-market/icons/agnes-studio.svg"
     },
     {
+      "name": "@skillre/dsh-plugin-media-collection-board",
+      "title": {
+        "en": "Media Collection Board",
+        "zh": "自媒体收藏看板"
+      },
+      "description": {
+        "en": "Turn saved social videos into a readable, searchable personal library inside DSH.",
+        "zh": "把社媒收藏变成 DSH 里可阅读、可检索、可归类的个人资料库"
+      },
+      "author": "skillre",
+      "homepage": "https://github.com/skillre/dsh-plugin-media-collection-board#readme",
+      "repository": {
+        "url": "https://github.com/skillre/dsh-plugin-media-collection-board"
+      },
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "deepseek-harness",
+          "dsh-plugin",
+          "cordis",
+          "media",
+          "collection",
+          "douyin",
+          "抖音",
+          "收藏"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797264638,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.4.0"
+          }
+        },
+        {
+          "version": "0.0.0-stage",
+          "publishTimestamp": 1797264511,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ],
+      "icon": "https://skillre.github.io/dsh-plugin-market/icons/media-collection-board.svg"
+    },
+    {
       "name": "@skillre/dsh-plugin-mind-map",
       "title": {
         "en": "Mind Map",
@@ -283,6 +335,56 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.1.8",
+          "publishTimestamp": 1797259564,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.4.0"
+          }
+        },
+        {
+          "version": "0.1.7",
+          "publishTimestamp": 1797256886,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.4.0"
+          }
+        },
+        {
+          "version": "0.1.6",
+          "publishTimestamp": 1797254857,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.4.0"
+          }
+        },
+        {
+          "version": "0.1.5",
+          "publishTimestamp": 1797243049,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.4",
+          "publishTimestamp": 1797241798,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
         {
           "version": "0.1.3",
           "publishTimestamp": 1796887138,
