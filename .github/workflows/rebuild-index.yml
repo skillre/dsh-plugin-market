@@ -5,18 +5,11 @@ name: Rebuild market index
 # anything, and no cross-repository token is needed.
 
 on:
-  # The reliable trigger: a plugin's release workflow (or `fleet.mjs market`)
-  # calls the workflow-dispatch API for this file as soon as it has published.
+  # Manual rebuild: Actions → Run workflow, or the workflow-dispatch API.
   workflow_dispatch:
 
-  # Best effort, kept only as a fallback. This repository's cron has never
-  # actually fired — a dedicated probe did not run eleven minutes after its
-  # scheduled minute, and the index workflow had zero scheduled runs in fifteen
-  # hours across three different cron expressions. Do not depend on it.
-  #
-  # repository_dispatch is deliberately absent: it was tried, fired once, and
-  # then silently stopped, just like the schedule. workflow_dispatch is the only
-  # trigger here that has worked every time.
+  # Fallback rebuild. GitHub throttles scheduled workflows: this job has been
+  # observed running roughly every 5–8 hours rather than every hour.
   schedule:
     - cron: '17 * * * *'
 

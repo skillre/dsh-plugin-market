@@ -39,6 +39,9 @@ const PRESENTATION = {
   '@skillre/dsh-plugin-agnes-studio': { category: 'ui', labels: ['host', 'client'] },
   '@skillre/dsh-plugin-keynote-mcp': { category: 'productivity', labels: ['host'] },
   '@skillre/dsh-plugin-team-ops-workbench': { category: 'productivity', labels: ['host', 'client'] },
+  '@skillre/dsh-plugin-media-collection-board': { category: 'data', labels: ['host', 'client'] },
+  '@skillre/dsh-plugin-mind-map': { category: 'ui', labels: ['host', 'client'] },
+  '@skillre/dsh-plugin-pen-mcp': { category: 'integration', labels: ['composition'] },
 }
 
 const CATEGORIES = {

@@ -7,13 +7,13 @@
 
 ## 索引怎么来的
 
-**索引是 npm 的投影，不是任何仓库的产物。** `.github/workflows/rebuild-index.yml` 每两小时扫描一次 npm 上的 `@skillre/dsh-plugin-` 包，重建 `index.json` 和 `icons/`，有变化才提交。
+**索引是 npm 的投影，不是任何仓库的产物。** `.github/workflows/rebuild-index.yml` 定时（cron 每小时尝试一次；GitHub 的 schedule 可能延迟数小时）扫描 npm 上的 `@skillre/dsh-plugin-` 包，重建 `index.json` 和 `icons/`，有变化才提交。
 
 因此：
 
-- 插件发版后**不需要**任何额外操作，下一次扫描自动出现。
+- 插件发版后**不需要**任何额外操作，下一次扫描成功时自动出现。
 - 不需要跨仓库 token，也不需要知道舰队仓库在哪。
-- 如果发版一小时后还没出现，是扫描失败了 —— 去 Actions 标签页看。
+- 如果发版后超过约一天还没出现，去 Actions 标签页看扫描是否失败。
 
 ## 本地重建
 

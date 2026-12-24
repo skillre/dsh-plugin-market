@@ -281,7 +281,7 @@
         "url": "https://github.com/skillre/dsh-plugin-media-collection-board"
       },
       "metadata": {
-        "category": "productivity",
+        "category": "data",
         "keywords": [
           "deepseek-harness",
           "dsh-plugin",
@@ -292,7 +292,10 @@
           "抖音",
           "收藏"
         ],
-        "labels": [],
+        "labels": [
+          "host",
+          "client"
+        ],
         "sortKeys": {}
       },
       "versions": [
@@ -473,7 +476,7 @@
         "url": "https://github.com/skillre/dsh-plugin-mind-map"
       },
       "metadata": {
-        "category": "productivity",
+        "category": "ui",
         "keywords": [
           "deepseek-harness",
           "dsh-plugin",
@@ -481,7 +484,10 @@
           "mind-map",
           "思维导图"
         ],
-        "labels": [],
+        "labels": [
+          "host",
+          "client"
+        ],
         "sortKeys": {}
       },
       "versions": [
@@ -642,7 +648,7 @@
         "url": "https://github.com/skillre/dsh-plugin-pen-mcp"
       },
       "metadata": {
-        "category": "productivity",
+        "category": "integration",
         "keywords": [
           "deepseek-harness",
           "dsh-plugin",
@@ -652,7 +658,9 @@
           "design",
           "canvas"
         ],
-        "labels": [],
+        "labels": [
+          "composition"
+        ],
         "sortKeys": {}
       },
       "versions": [
