@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  METRIC_LABEL_PREFIX,
   METRIC_SORT_KEYS,
   collectMetrics,
+  metricTagLabel,
   metricSortValues,
   parseGitHubRepository,
+  withMetricLabels,
   withMetrics,
 } from './metrics.mjs'
 
@@ -167,4 +170,45 @@ test('withMetrics adds declared sort values, keeps zero, and leaves missing metr
     'github-stars': 0,
   })
   assert.deepEqual(indexed[1].metadata.sortKeys, {})
+})
+
+test('metricTagLabel renders both counts, a cache marker, and omits missing metrics', () => {
+  assert.deepEqual(metricTagLabel(plugin.name, {
+    npm: { weeklyDownloads: 17825, stale: false },
+    github: { stars: 0, stale: false },
+  }), {
+    id: `${METRIC_LABEL_PREFIX}${plugin.name}`,
+    title: { zh: '周下载 17,825 · GitHub Stars 0', en: '17,825 weekly downloads · 0 GitHub stars' },
+  })
+  assert.deepEqual(metricTagLabel(plugin.name, {
+    npm: { weeklyDownloads: 11, stale: true },
+    github: { stars: 3, stale: false },
+  }).title, {
+    zh: '周下载 11 · GitHub Stars 3 · 缓存',
+    en: '11 weekly downloads · 3 GitHub stars · cached',
+  })
+  assert.equal(metricTagLabel(plugin.name, { npm: { weeklyDownloads: null }, github: { stars: null } }), null)
+})
+
+test('withMetricLabels adds metric labels and declares them at the top level', () => {
+  const plugins = [
+    { ...plugin, metadata: { category: 'ui', keywords: [], labels: ['host', 'media'], sortKeys: {} } },
+    {
+      name: '@skillre/dsh-plugin-unmeasured',
+      metadata: { category: 'ui', keywords: [], labels: ['host'], sortKeys: {} },
+    },
+  ]
+  const selected = withMetricLabels(plugins, {
+    packages: {
+      [plugin.name]: { npm: { weeklyDownloads: 17825 }, github: { stars: 2 } },
+      '@skillre/dsh-plugin-unmeasured': { npm: { weeklyDownloads: null }, github: { stars: null } },
+    },
+  })
+  const id = `${METRIC_LABEL_PREFIX}${plugin.name}`
+  assert.deepEqual(selected.plugins[0].metadata.labels, ['host', 'media', id])
+  assert.deepEqual(selected.plugins[1].metadata.labels, ['host'])
+  assert.deepEqual(selected.labels, {
+    [id]: { title: { zh: '周下载 17,825 · GitHub Stars 2', en: '17,825 weekly downloads · 2 GitHub stars' } },
+  })
+  assert.deepEqual(plugins[0].metadata.labels, ['host', 'media'])
 })

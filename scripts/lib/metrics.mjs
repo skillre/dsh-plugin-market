@@ -16,6 +16,14 @@ export const METRIC_SORT_KEYS = {
   'github-stars': { title: { en: 'GitHub stars', zh: 'GitHub Stars' }, order: 'desc' },
 }
 
+/**
+ * Dynamic labels carry the numbers on the native market card. Label ids that
+ * start with this prefix are generated from stats and are not part of the
+ * hand-curated taxonomy, so consumers such as the static page hide them.
+ */
+export const METRIC_LABEL_PREFIX = 'metric:'
+
+const NUMBER_FORMAT = new Intl.NumberFormat('en-US')
 const NPM_DOWNLOADS = 'https://api.npmjs.org/downloads/point'
 const GITHUB_API = 'https://api.github.com'
 const REQUEST_TIMEOUT_MS = 20_000
@@ -206,4 +214,50 @@ export function withMetrics(plugins, stats) {
     }
     return { ...plugin, metadata: { ...plugin.metadata, sortKeys } }
   })
+}
+
+/**
+ * Build the visible metric badge for one plugin. Returns null when neither
+ * number has ever been measured, so an unknown metric never renders as zero.
+ */
+export function metricTagLabel(packageName, entry) {
+  const parts = []
+  const english = []
+  const weekly = entry?.npm?.weeklyDownloads
+  if (typeof weekly === 'number' && Number.isFinite(weekly)) {
+    parts.push(`周下载 ${NUMBER_FORMAT.format(weekly)}`)
+    english.push(`${NUMBER_FORMAT.format(weekly)} weekly downloads`)
+  }
+  const stars = entry?.github?.stars
+  if (typeof stars === 'number' && Number.isFinite(stars)) {
+    parts.push(`GitHub Stars ${NUMBER_FORMAT.format(stars)}`)
+    english.push(`${NUMBER_FORMAT.format(stars)} GitHub stars`)
+  }
+  if (parts.length === 0) return null
+  if (entry.npm?.stale === true || entry.github?.stale === true) {
+    parts.push('缓存')
+    english.push('cached')
+  }
+  return {
+    id: `${METRIC_LABEL_PREFIX}${packageName}`,
+    title: { zh: parts.join(' · '), en: english.join(' · ') },
+  }
+}
+
+/**
+ * Attach the visible metric badge to each plugin and return the matching
+ * top-level label declarations. DSH only renders/accepts labels declared there.
+ */
+export function withMetricLabels(plugins, stats) {
+  const labels = {}
+  const labelled = plugins.map((plugin) => {
+    const tag = metricTagLabel(plugin.name, stats?.packages?.[plugin.name])
+    if (tag === null) return plugin
+    labels[tag.id] = { title: tag.title }
+    return {
+      ...plugin,
+      metadata: { ...plugin.metadata, labels: [...plugin.metadata.labels, tag.id] },
+    }
+  })
+  return { plugins: labelled, labels }
 }

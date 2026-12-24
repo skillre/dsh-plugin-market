@@ -24,7 +24,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
-import { METRIC_SORT_KEYS, collectMetrics, withMetrics } from './lib/metrics.mjs'
+import { METRIC_SORT_KEYS, collectMetrics, withMetricLabels, withMetrics } from './lib/metrics.mjs'
 
 const REGISTRY = process.env.NPM_REGISTRY ?? 'https://registry.npmjs.org'
 const SCOPE = process.env.PLUGIN_SCOPE ?? '@skillre'
@@ -255,6 +255,8 @@ async function main() {
     token: process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? '',
   })
   const indexPlugins = withMetrics(plugins, stats)
+  const metricLabels = withMetricLabels(indexPlugins, stats)
+  console.log(`attached ${Object.keys(metricLabels.labels).length} metric label(s)`)
 
   const index = {
     format: 1,
@@ -263,8 +265,12 @@ async function main() {
       en: 'Independent DSH plugin bundles for host tools, client UI and data workflows, maintained by skillre.',
       zh: '由 skillre 独立维护的 DSH 插件包：Host 工具、Client 界面与数据工作流。',
     },
-    metadata: { categories: CATEGORIES, labels: LABELS, sortKeys: METRIC_SORT_KEYS },
-    plugins: indexPlugins.map(({ icon, ...entry }) =>
+    metadata: {
+      categories: CATEGORIES,
+      labels: { ...LABELS, ...metricLabels.labels },
+      sortKeys: METRIC_SORT_KEYS,
+    },
+    plugins: metricLabels.plugins.map(({ icon, ...entry }) =>
       icon === undefined ? entry : { ...entry, icon: new URL(`icons/${icon}`, INDEX_URL).href },
     ),
   }

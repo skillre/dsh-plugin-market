@@ -1,6 +1,7 @@
 'use strict'
 
 const FORM_LABELS = new Set(['host', 'client', 'composition'])
+const METRIC_LABEL_PREFIX = 'metric:'
 const SORT_IDS = new Set(['default', 'published', 'weekly-downloads', 'monthly-downloads', 'github-stars'])
 const COUNT_FORMAT = new Intl.NumberFormat('zh-CN')
 const DATE_FORMAT = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -49,6 +50,10 @@ function allVariants(value) {
 
 function normalize(value) {
   return String(value ?? '').normalize('NFKC').toLowerCase()
+}
+
+function isMetricLabel(id) {
+  return typeof id === 'string' && id.startsWith(METRIC_LABEL_PREFIX)
 }
 
 function escapeHtml(value) {
@@ -106,10 +111,12 @@ function setModel(index, stats) {
 
   const usedLabels = new Set()
   for (const plugin of index.plugins) {
-    for (const label of plugin.metadata?.labels ?? []) usedLabels.add(label)
+    for (const label of plugin.metadata?.labels ?? []) {
+      if (!isMetricLabel(label)) usedLabels.add(label)
+    }
   }
   model.labels = Object.entries(meta.labels ?? {})
-    .filter(([id]) => usedLabels.has(id))
+    .filter(([id]) => !isMetricLabel(id) && usedLabels.has(id))
     .map(([id, declaration]) => ({
       id,
       title: localize(declaration?.title) || id,
@@ -127,14 +134,15 @@ function setModel(index, stats) {
     const metrics = stats?.packages?.[plugin.name] ?? {}
     const category = meta.categories?.[metadata.category]
     const categoryTitle = localize(category?.title) || metadata.category || ''
-    const labelTitles = (metadata.labels ?? []).map((id) => localize(meta.labels?.[id]?.title) || id)
+    const semanticLabels = (metadata.labels ?? []).filter((id) => !isMetricLabel(id))
+    const labelTitles = semanticLabels.map((id) => localize(meta.labels?.[id]?.title) || id)
     const searchParts = [
       plugin.name,
       ...allVariants(plugin.title),
       ...allVariants(plugin.description),
       ...(Array.isArray(metadata.keywords) ? metadata.keywords : []),
       ...allVariants(category?.title),
-      ...(metadata.labels ?? []).flatMap((id) => allVariants(meta.labels?.[id]?.title)),
+      ...semanticLabels.flatMap((id) => allVariants(meta.labels?.[id]?.title)),
     ]
     return {
       plugin,
@@ -321,7 +329,7 @@ function renderCard(entry) {
     ? `<img class="card-icon" src="${escapeHtml(iconUrl)}" alt="" width="55" height="55" decoding="async">`
     : `<span class="icon-fallback" aria-hidden="true">${escapeHtml(title.trim().charAt(0).toUpperCase() || '?')}</span>`
 
-  const tags = (metadata.labels ?? []).map((id) => {
+  const tags = (metadata.labels ?? []).filter((id) => !isMetricLabel(id)).map((id) => {
     const label = model.labels.find((item) => item.id === id)
     if (!label) return ''
     const kind = FORM_LABELS.has(id) ? 'tag--form' : 'tag--domain'

@@ -29,7 +29,9 @@
 
 `stats.json` 记录每个包里 `npm.weeklyDownloads`、`npm.monthlyDownloads`、`github.stars`，以及各自的 `measuredAt` 与 `stale`。单个接口失败时会保留上一次成功的值并标记 `stale: true`；从未测到过则写 `null`，不会把未知当成 0。
 
-为了让 DSH 原生市场也能用这两个热度排序，`index.json` 顶层 `metadata.sortKeys` 声明了 `npm-weekly-downloads`（周下载量）和 `github-stars`（GitHub Stars），每个插件的 `metadata.sortKeys` 带对应数值。**DSH 原生市场只能按它们排序，不显示具体数字**；数字显示在静态市场页。
+为了让 DSH 原生市场也能用这两个热度排序，`index.json` 顶层 `metadata.sortKeys` 声明了 `npm-weekly-downloads`（周下载量）和 `github-stars`（GitHub Stars），每个插件的 `metadata.sortKeys` 带对应数值。这两个排序键本身只负责排序，原生市场不会把它们的数值渲染成文字。
+
+为了让数字也出现在 DSH 原生市场的卡片上，构建时还会为每个插件生成一个 `metric:<package>` 动态标签，标题形如 `周下载 17,825 · GitHub Stars 0`（英文界面为 `17,825 weekly downloads · 0 GitHub stars`）。它随每次扫描更新，不是实时数据；单个指标复用旧快照时，标签末尾会带上 `缓存`。这些标签也会出现在原生市场的标签筛选菜单里（选中即只保留对应的那个插件）。
 
 ## 标签筛选
 
@@ -38,6 +40,7 @@ DSH 原生市场已经支持筛选：分类单选，标签多选；多个标签�
 - 形态标签：`host`、`client`、`composition`。
 - 领域标签：`media`（媒体与素材）、`knowledge`（知识管理）、`dev`（开发与设计）、`search`（联网检索）、`ops`（运营看板）。
 - 包的 `keywords` 只参与文本搜索，不参与标签筛选。
+- `metric:` 前缀的标签是构建生成的指标标签，不是人工维护的领域标签；静态市场页会忽略它们，避免与卡片上的指标区重复。
 
 标签的中英文标题在 `scripts/build-index.mjs` 的 `LABELS` 里声明，每个插件用哪些标签由 `PRESENTATION` 表维护。新增标签时要同时改这两处。
 

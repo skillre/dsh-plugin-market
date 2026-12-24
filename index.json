@@ -83,6 +83,54 @@
           "en": "Operations",
           "zh": "运营看板"
         }
+      },
+      "metric:@skillre/dsh-plugin-agnes-studio": {
+        "title": {
+          "zh": "周下载 17,825 · GitHub Stars 0",
+          "en": "17,825 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-media-collection-board": {
+        "title": {
+          "zh": "周下载 1,192 · GitHub Stars 0",
+          "en": "1,192 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-mind-map": {
+        "title": {
+          "zh": "周下载 946 · GitHub Stars 0",
+          "en": "946 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-pen-mcp": {
+        "title": {
+          "zh": "周下载 61 · GitHub Stars 0",
+          "en": "61 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-skills-manager": {
+        "title": {
+          "zh": "周下载 306 · GitHub Stars 0",
+          "en": "306 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-sticky-wall": {
+        "title": {
+          "zh": "周下载 159 · GitHub Stars 0",
+          "en": "159 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-tavily-firecrawl": {
+        "title": {
+          "zh": "周下载 67 · GitHub Stars 0",
+          "en": "67 weekly downloads · 0 GitHub stars"
+        }
+      },
+      "metric:@skillre/dsh-plugin-work-dashboard": {
+        "title": {
+          "zh": "周下载 158 · GitHub Stars 0",
+          "en": "158 weekly downloads · 0 GitHub stars"
+        }
       }
     },
     "sortKeys": {
@@ -136,7 +184,8 @@
         "labels": [
           "host",
           "client",
-          "media"
+          "media",
+          "metric:@skillre/dsh-plugin-agnes-studio"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 17825,
@@ -346,7 +395,8 @@
           "host",
           "client",
           "media",
-          "knowledge"
+          "knowledge",
+          "metric:@skillre/dsh-plugin-media-collection-board"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 1192,
@@ -542,7 +592,8 @@
         "labels": [
           "host",
           "client",
-          "knowledge"
+          "knowledge",
+          "metric:@skillre/dsh-plugin-mind-map"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 946,
@@ -719,7 +770,8 @@
         ],
         "labels": [
           "composition",
-          "dev"
+          "dev",
+          "metric:@skillre/dsh-plugin-pen-mcp"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 61,
@@ -793,7 +845,8 @@
         "labels": [
           "host",
           "client",
-          "dev"
+          "dev",
+          "metric:@skillre/dsh-plugin-skills-manager"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 306,
@@ -900,7 +953,8 @@
         "labels": [
           "host",
           "client",
-          "knowledge"
+          "knowledge",
+          "metric:@skillre/dsh-plugin-sticky-wall"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 159,
@@ -1223,7 +1277,8 @@
         ],
         "labels": [
           "host",
-          "search"
+          "search",
+          "metric:@skillre/dsh-plugin-tavily-firecrawl"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 67,
@@ -1292,7 +1347,8 @@
         "labels": [
           "host",
           "client",
-          "ops"
+          "ops",
+          "metric:@skillre/dsh-plugin-work-dashboard"
         ],
         "sortKeys": {
           "npm-weekly-downloads": 158,
