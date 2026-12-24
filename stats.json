@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T12:49:27.712Z",
+  "packages": {
+    "@skillre/dsh-plugin-agnes-studio": {
+      "npm": {
+        "weeklyDownloads": 17825,
+        "monthlyDownloads": 19394,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-agnes-studio",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-media-collection-board": {
+      "npm": {
+        "weeklyDownloads": 1192,
+        "monthlyDownloads": 3194,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-media-collection-board",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-mind-map": {
+      "npm": {
+        "weeklyDownloads": 946,
+        "monthlyDownloads": 2564,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-mind-map",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-pen-mcp": {
+      "npm": {
+        "weeklyDownloads": 61,
+        "monthlyDownloads": 871,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-pen-mcp",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-skills-manager": {
+      "npm": {
+        "weeklyDownloads": 306,
+        "monthlyDownloads": 614,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-skills-manager",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-sticky-wall": {
+      "npm": {
+        "weeklyDownloads": 159,
+        "monthlyDownloads": 3410,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-sticky-wall",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-tavily-firecrawl": {
+      "npm": {
+        "weeklyDownloads": 67,
+        "monthlyDownloads": 311,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-tavily-firecrawl",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    },
+    "@skillre/dsh-plugin-work-dashboard": {
+      "npm": {
+        "weeklyDownloads": 158,
+        "monthlyDownloads": 2157,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      },
+      "github": {
+        "repository": "skillre/dsh-plugin-work-dashboard",
+        "stars": 0,
+        "measuredAt": "2026-12-24T12:49:27.712Z",
+        "stale": false
+      }
+    }
+  }
+}

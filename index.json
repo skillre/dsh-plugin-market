@@ -53,6 +53,52 @@
           "en": "Composition",
           "zh": "组合"
         }
+      },
+      "media": {
+        "title": {
+          "en": "Media",
+          "zh": "媒体与素材"
+        }
+      },
+      "knowledge": {
+        "title": {
+          "en": "Knowledge",
+          "zh": "知识管理"
+        }
+      },
+      "dev": {
+        "title": {
+          "en": "Developer & design",
+          "zh": "开发与设计"
+        }
+      },
+      "search": {
+        "title": {
+          "en": "Search & web",
+          "zh": "联网检索"
+        }
+      },
+      "ops": {
+        "title": {
+          "en": "Operations",
+          "zh": "运营看板"
+        }
+      }
+    },
+    "sortKeys": {
+      "npm-weekly-downloads": {
+        "title": {
+          "en": "Weekly downloads",
+          "zh": "周下载量"
+        },
+        "order": "desc"
+      },
+      "github-stars": {
+        "title": {
+          "en": "GitHub stars",
+          "zh": "GitHub Stars"
+        },
+        "order": "desc"
       }
     }
   },
@@ -89,9 +135,13 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "media"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 17825,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -294,9 +344,14 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "media",
+          "knowledge"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 1192,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -486,9 +541,13 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "knowledge"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 946,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -659,9 +718,13 @@
           "canvas"
         ],
         "labels": [
-          "composition"
+          "composition",
+          "dev"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 61,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -729,9 +792,13 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "dev"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 306,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -832,9 +899,13 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "knowledge"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 159,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -1151,9 +1222,13 @@
           "cordis"
         ],
         "labels": [
-          "host"
+          "host",
+          "search"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 67,
+          "github-stars": 0
+        }
       },
       "versions": [
         {
@@ -1216,9 +1291,13 @@
         ],
         "labels": [
           "host",
-          "client"
+          "client",
+          "ops"
         ],
-        "sortKeys": {}
+        "sortKeys": {
+          "npm-weekly-downloads": 158,
+          "github-stars": 0
+        }
       },
       "versions": [
         {

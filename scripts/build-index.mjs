@@ -7,10 +7,15 @@
  * index needs is published on npm. A plugin that has been released simply
  * appears on the next scan.
  *
- * Facts come from three places, all public:
+ * Facts come from these places, all public:
  *   - the registry packument   → versions, publish times, engines
  *   - the published tarball    → package.json icon, keywords, repository
  *   - the published locale/*   → card title and description (en + zh)
+ *   - the npm downloads API    → weekly and monthly download counts
+ *   - the GitHub REST API      → stargazers for the source repository
+ *
+ * Popularity metrics are written to stats.json; the two headline numbers are
+ * also attached as market sort keys so the native market can sort by them.
  *
  * Anything a package does not ship falls back to its npm metadata, so a plugin
  * that has never been released is simply absent rather than broken.
@@ -19,6 +24,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
+import { METRIC_SORT_KEYS, collectMetrics, withMetrics } from './lib/metrics.mjs'
 
 const REGISTRY = process.env.NPM_REGISTRY ?? 'https://registry.npmjs.org'
 const SCOPE = process.env.PLUGIN_SCOPE ?? '@skillre'
@@ -30,18 +36,18 @@ const OUTPUT = process.env.OUTPUT_DIR ?? '.'
 const PRESENTATION = {
   '@skillre/dsh-plugin-travel-planner': { category: 'productivity', labels: ['host', 'client'] },
   '@skillre/dsh-plugin-exam': { category: 'productivity', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-tavily-firecrawl': { category: 'integration', labels: ['host'] },
-  '@skillre/dsh-plugin-skills-manager': { category: 'productivity', labels: ['host', 'client'] },
+  '@skillre/dsh-plugin-tavily-firecrawl': { category: 'integration', labels: ['host', 'search'] },
+  '@skillre/dsh-plugin-skills-manager': { category: 'productivity', labels: ['host', 'client', 'dev'] },
   '@skillre/dsh-plugin-pomodoro': { category: 'productivity', labels: ['host', 'client'] },
   '@skillre/dsh-plugin-image-studio': { category: 'ui', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-sticky-wall': { category: 'productivity', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-work-dashboard': { category: 'data', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-agnes-studio': { category: 'ui', labels: ['host', 'client'] },
+  '@skillre/dsh-plugin-sticky-wall': { category: 'productivity', labels: ['host', 'client', 'knowledge'] },
+  '@skillre/dsh-plugin-work-dashboard': { category: 'data', labels: ['host', 'client', 'ops'] },
+  '@skillre/dsh-plugin-agnes-studio': { category: 'ui', labels: ['host', 'client', 'media'] },
   '@skillre/dsh-plugin-keynote-mcp': { category: 'productivity', labels: ['host'] },
   '@skillre/dsh-plugin-team-ops-workbench': { category: 'productivity', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-media-collection-board': { category: 'data', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-mind-map': { category: 'ui', labels: ['host', 'client'] },
-  '@skillre/dsh-plugin-pen-mcp': { category: 'integration', labels: ['composition'] },
+  '@skillre/dsh-plugin-media-collection-board': { category: 'data', labels: ['host', 'client', 'media', 'knowledge'] },
+  '@skillre/dsh-plugin-mind-map': { category: 'ui', labels: ['host', 'client', 'knowledge'] },
+  '@skillre/dsh-plugin-pen-mcp': { category: 'integration', labels: ['composition', 'dev'] },
 }
 
 const CATEGORIES = {
@@ -55,6 +61,11 @@ const LABELS = {
   host: { title: { en: 'Host', zh: 'Host' } },
   client: { title: { en: 'Client', zh: 'Client' } },
   composition: { title: { en: 'Composition', zh: '组合' } },
+  media: { title: { en: 'Media', zh: '媒体与素材' } },
+  knowledge: { title: { en: 'Knowledge', zh: '知识管理' } },
+  dev: { title: { en: 'Developer & design', zh: '开发与设计' } },
+  search: { title: { en: 'Search & web', zh: '联网检索' } },
+  ops: { title: { en: 'Operations', zh: '运营看板' } },
 }
 
 async function fetchJson(url) {
@@ -228,6 +239,23 @@ async function main() {
     console.log(`  ${name} ${latest} (${versions.length} version(s))`)
   }
 
+  let previousStats
+  try {
+    previousStats = JSON.parse(await readFile(join(OUTPUT, 'stats.json'), 'utf8'))
+  } catch (error) {
+    // The first run has no snapshot to fall back to; any other failure is worth
+    // reporting but still must not stop the index from being rebuilt.
+    if (error.code !== 'ENOENT') console.warn(`could not read the previous stats.json (${error.message}); starting without a cache`)
+  }
+
+  console.log('collecting npm downloads and GitHub stars')
+  const stats = await collectMetrics({
+    plugins,
+    previous: previousStats,
+    token: process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? '',
+  })
+  const indexPlugins = withMetrics(plugins, stats)
+
   const index = {
     format: 1,
     title: { en: 'Skillre DSH Plugins', zh: 'Skillre DSH 插件' },
@@ -235,17 +263,22 @@ async function main() {
       en: 'Independent DSH plugin bundles for host tools, client UI and data workflows, maintained by skillre.',
       zh: '由 skillre 独立维护的 DSH 插件包：Host 工具、Client 界面与数据工作流。',
     },
-    metadata: { categories: CATEGORIES, labels: LABELS },
-    plugins: plugins.map(({ icon, ...entry }) =>
+    metadata: { categories: CATEGORIES, labels: LABELS, sortKeys: METRIC_SORT_KEYS },
+    plugins: indexPlugins.map(({ icon, ...entry }) =>
       icon === undefined ? entry : { ...entry, icon: new URL(`icons/${icon}`, INDEX_URL).href },
     ),
   }
 
   await mkdir(join(OUTPUT, 'icons'), { recursive: true })
   await writeFile(join(OUTPUT, 'index.json'), `${JSON.stringify(index, null, 2)}\n`)
+  await writeFile(join(OUTPUT, 'stats.json'), `${JSON.stringify(stats, null, 2)}\n`)
   for (const [file, bytes] of icons) await writeFile(join(OUTPUT, 'icons', file), bytes)
 
   const digest = createHash('sha256').update(JSON.stringify(index)).digest('hex').slice(0, 12)
+  const measured = Object.values(stats.packages)
+  const downloads = measured.filter((entry) => typeof entry.npm.weeklyDownloads === 'number').length
+  const stars = measured.filter((entry) => typeof entry.github.stars === 'number').length
+  console.log(`wrote stats.json: ${downloads}/${plugins.length} download snapshot(s), ${stars}/${plugins.length} star snapshot(s)`)
   console.log(`wrote index.json: ${plugins.length} plugin(s), ${icons.size} icon(s), ${digest}`)
 }
 

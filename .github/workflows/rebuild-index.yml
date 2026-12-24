@@ -33,22 +33,26 @@ jobs:
           node-version: 24.13.0
           package-manager-cache: false
 
-      - name: Rebuild index.json from the npm registry
+      - name: Run market tests
+        run: node --test scripts/lib/metrics.test.mjs
+
+      - name: Rebuild index and metrics from npm
         env:
           PLUGIN_SCOPE: '@skillre'
           PACKAGE_PREFIX: '@skillre/dsh-plugin-'
           INDEX_URL: https://skillre.github.io/dsh-plugin-market/index.json
           OUTPUT_DIR: .
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/build-index.mjs
 
-      - name: Commit only when the index actually changed
+      - name: Commit only when the index, metrics, or icons actually changed
         run: |
-          if git diff --quiet -- index.json icons; then
-            echo 'index is unchanged'
+          if [ -z "$(git status --porcelain -- index.json icons stats.json)" ]; then
+            echo 'index, metrics, and icons are unchanged'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.json icons
-          git commit -m "market: rebuild index from npm"
+          git add index.json icons stats.json
+          git commit -m "market: rebuild index and metrics from npm"
           git push

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skillre DSH 插件市场</title>
+  <meta name="description" content="Skillre 维护的 DSH 插件索引：按标签筛选，按 npm 下载量和 GitHub Star 发现适合你的插件。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101612" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./icons/sticky-wall.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./market.css">
+</head>
+<body>
+  <a class="skip-link" href="#market">跳到插件列表</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.75"></circle>
+      <path d="m16 16 4.25 4.25"></path>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.5v11.25"></path>
+      <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
+      <path d="M4.5 20.25h15"></path>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 3.6l2.58 5.23 5.77.84-4.18 4.07.99 5.75L12 16.77l-5.16 2.72.99-5.75-4.18-4.07 5.77-.84L12 3.6z"></path>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M7 17 17 7"></path>
+      <path d="M8 7h9v9"></path>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2.25"></rect>
+      <path d="M15.5 8.5V6.75a2.25 2.25 0 0 0-2.25-2.25h-6.5A2.25 2.25 0 0 0 4.5 6.75v6.5a2.25 2.25 0 0 0 2.25 2.25H8.5"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Skillre DSH 插件市场首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">Skillre <em>DSH Market</em></span>
+      </a>
+      <nav class="top-links" aria-label="外部链接">
+        <a href="https://github.com/skillre/dsh-plugin-market" target="_blank" rel="noopener noreferrer">
+          GitHub 仓库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+        <a href="./index.json">
+          index.json <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="market-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PLUGIN INDEX · FOR DEEPSEEK HARNESS</p>
+        <h1 id="market-title"><span>Skillre DSH</span><em>插件市场</em></h1>
+        <p class="lede" id="market-description">由 skillre 独立维护的 DSH 插件包：Host 工具、Client 界面与数据工作流。</p>
+      </div>
+      <dl class="summary" aria-label="市场概览">
+        <div class="summary-item">
+          <dt>插件</dt>
+          <dd id="stat-plugins">—</dd>
+        </div>
+        <div class="summary-item">
+          <dt>近 7 天下载</dt>
+          <dd id="stat-downloads">—</dd>
+        </div>
+        <div class="summary-item">
+          <dt>GitHub Stars</dt>
+          <dd id="stat-stars">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap market" id="market" aria-label="插件列表与筛选">
+      <div class="toolbar" role="search" aria-label="搜索和筛选插件">
+        <div class="control-row">
+          <label class="search-box" for="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="search" type="search" placeholder="搜索插件、功能、关键词…" aria-label="搜索插件" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <label class="sort-box" for="sort">
+            <span>排序</span>
+            <select id="sort">
+              <option value="default">索引推荐</option>
+              <option value="published">最近发布</option>
+              <option value="weekly-downloads">周下载量</option>
+              <option value="monthly-downloads">月下载量</option>
+              <option value="github-stars">GitHub Stars</option>
+            </select>
+          </label>
+          <button class="clear-button" type="button" data-clear hidden>清除筛选</button>
+        </div>
+
+        <div class="facets">
+          <div class="facet">
+            <span class="facet-title" id="category-heading">分类</span>
+            <div class="pills" id="category-pills" role="group" aria-labelledby="category-heading"></div>
+          </div>
+          <div class="facet">
+            <span class="facet-title" id="label-heading">标签<small>多选取交集</small></span>
+            <div class="chips" id="label-chips" role="group" aria-labelledby="label-heading"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-head">
+        <p class="result-count" id="result-count" role="status" aria-live="polite">正在读取市场数据…</p>
+        <p class="freshness" id="data-freshness"></p>
+      </div>
+
+      <div class="state loading" id="loading" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>正在读取市场数据…</span>
+      </div>
+
+      <div class="state error" id="error" role="alert" hidden>
+        <strong>市场数据加载失败</strong>
+        <p>请检查网络后重试；<code>index.json</code> 与 <code>stats.json</code> 应位于同目录。</p>
+        <button class="btn-ghost" type="button" id="retry-button">重新加载</button>
+      </div>
+
+      <div class="state empty" id="empty" hidden>
+        <span class="empty-mark" aria-hidden="true">∅</span>
+        <strong>没有符合条件的插件</strong>
+        <p>换个关键词，或清除部分筛选条件再试试。</p>
+        <button class="btn-ghost" type="button" data-clear>清除全部筛选</button>
+      </div>
+
+      <div class="grid" id="grid" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-copy">
+        <p><strong>在 DSH 中使用：</strong>Plugins → More → Custom plugin markets → Index sources，添加
+          <code>https://skillre.github.io/dsh-plugin-market/index.json</code>。</p>
+        <p>数据来自 npm registry、npm downloads API 与 GitHub REST API，在每次索引重建时生成快照；不实时刷新。</p>
+      </div>
+      <a class="footer-link" href="https://github.com/skillre/dsh-plugin-market" target="_blank" rel="noopener noreferrer">
+        skillre/dsh-plugin-market <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这个页面需要 JavaScript 来读取并展示插件索引；也可以直接访问
+      <a href="./index.json">index.json</a>。</div>
+  </noscript>
+
+  <script src="./market.js" defer></script>
+</body>
+</html>
