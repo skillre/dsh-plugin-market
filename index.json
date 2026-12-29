@@ -92,8 +92,8 @@
       },
       "metric:@skillre/dsh-plugin-media-collection-board": {
         "title": {
-          "zh": "周下载 363 · GitHub Stars 0 · 缓存",
-          "en": "363 weekly downloads · 0 GitHub stars · cached"
+          "zh": "周下载 295 · GitHub Stars 0 · 缓存",
+          "en": "295 weekly downloads · 0 GitHub stars · cached"
         }
       },
       "metric:@skillre/dsh-plugin-mind-map": {
@@ -399,7 +399,7 @@
           "metric:@skillre/dsh-plugin-media-collection-board"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 363,
+          "npm-weekly-downloads": 295,
           "github-stars": 0
         }
       },
