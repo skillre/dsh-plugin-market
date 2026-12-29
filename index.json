@@ -86,8 +86,8 @@
       },
       "metric:@skillre/dsh-plugin-agnes-studio": {
         "title": {
-          "zh": "周下载 21,691 · GitHub Stars 0",
-          "en": "21,691 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 22,691 · GitHub Stars 0",
+          "en": "22,691 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-media-collection-board": {
@@ -98,38 +98,38 @@
       },
       "metric:@skillre/dsh-plugin-mind-map": {
         "title": {
-          "zh": "周下载 181 · GitHub Stars 0",
-          "en": "181 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 127 · GitHub Stars 0",
+          "en": "127 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-pen-mcp": {
         "title": {
-          "zh": "周下载 64 · GitHub Stars 0",
-          "en": "64 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 67 · GitHub Stars 0",
+          "en": "67 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-skills-manager": {
         "title": {
-          "zh": "周下载 509 · GitHub Stars 0",
-          "en": "509 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 331 · GitHub Stars 0",
+          "en": "331 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-sticky-wall": {
         "title": {
-          "zh": "周下载 410 · GitHub Stars 0",
-          "en": "410 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 457 · GitHub Stars 0",
+          "en": "457 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-tavily-firecrawl": {
         "title": {
-          "zh": "周下载 313 · GitHub Stars 0",
-          "en": "313 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 320 · GitHub Stars 0",
+          "en": "320 weekly downloads · 0 GitHub stars"
         }
       },
       "metric:@skillre/dsh-plugin-work-dashboard": {
         "title": {
-          "zh": "周下载 190 · GitHub Stars 0",
-          "en": "190 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 189 · GitHub Stars 0",
+          "en": "189 weekly downloads · 0 GitHub stars"
         }
       }
     },
@@ -188,7 +188,7 @@
           "metric:@skillre/dsh-plugin-agnes-studio"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 21691,
+          "npm-weekly-downloads": 22691,
           "github-stars": 0
         }
       },
@@ -405,6 +405,36 @@
       },
       "versions": [
         {
+          "version": "1.1.2",
+          "publishTimestamp": 1798533397,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "publishTimestamp": 1798525174,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1798520772,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishTimestamp": 1798504415,
           "source": {
@@ -606,7 +636,7 @@
           "metric:@skillre/dsh-plugin-mind-map"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 181,
+          "npm-weekly-downloads": 127,
           "github-stars": 0
         }
       },
@@ -784,7 +814,7 @@
           "metric:@skillre/dsh-plugin-pen-mcp"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 64,
+          "npm-weekly-downloads": 67,
           "github-stars": 0
         }
       },
@@ -859,7 +889,7 @@
           "metric:@skillre/dsh-plugin-skills-manager"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 509,
+          "npm-weekly-downloads": 331,
           "github-stars": 0
         }
       },
@@ -967,7 +997,7 @@
           "metric:@skillre/dsh-plugin-sticky-wall"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 410,
+          "npm-weekly-downloads": 457,
           "github-stars": 0
         }
       },
@@ -1291,7 +1321,7 @@
           "metric:@skillre/dsh-plugin-tavily-firecrawl"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 313,
+          "npm-weekly-downloads": 320,
           "github-stars": 0
         }
       },
@@ -1361,7 +1391,7 @@
           "metric:@skillre/dsh-plugin-work-dashboard"
         ],
         "sortKeys": {
-          "npm-weekly-downloads": 190,
+          "npm-weekly-downloads": 189,
           "github-stars": 0
         }
       },
