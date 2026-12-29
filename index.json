@@ -92,8 +92,8 @@
       },
       "metric:@skillre/dsh-plugin-media-collection-board": {
         "title": {
-          "zh": "周下载 363 · GitHub Stars 0",
-          "en": "363 weekly downloads · 0 GitHub stars"
+          "zh": "周下载 363 · GitHub Stars 0 · 缓存",
+          "en": "363 weekly downloads · 0 GitHub stars · cached"
         }
       },
       "metric:@skillre/dsh-plugin-mind-map": {
@@ -404,6 +404,16 @@
         }
       },
       "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798504415,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
         {
           "version": "0.8.0",
           "publishTimestamp": 1797611552,
