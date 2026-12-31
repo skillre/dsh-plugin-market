@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T21:20:36.673Z",
+  "generatedAt": "2026-12-31T02:39:57.203Z",
   "packages": {
     "@skillre/dsh-plugin-agnes-studio": {
       "npm": {
         "weeklyDownloads": 19923,
         "monthlyDownloads": 36397,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
@@ -20,7 +20,7 @@
       "npm": {
         "weeklyDownloads": 1013,
         "monthlyDownloads": 4172,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
@@ -34,13 +34,13 @@
       "npm": {
         "weeklyDownloads": 126,
         "monthlyDownloads": 2672,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-mind-map",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     },
@@ -48,13 +48,13 @@
       "npm": {
         "weeklyDownloads": 71,
         "monthlyDownloads": 930,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-pen-mcp",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     },
@@ -62,13 +62,13 @@
       "npm": {
         "weeklyDownloads": 311,
         "monthlyDownloads": 846,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-skills-manager",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     },
@@ -76,13 +76,13 @@
       "npm": {
         "weeklyDownloads": 487,
         "monthlyDownloads": 2928,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-sticky-wall",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     },
@@ -90,13 +90,13 @@
       "npm": {
         "weeklyDownloads": 321,
         "monthlyDownloads": 588,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-tavily-firecrawl",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     },
@@ -104,13 +104,13 @@
       "npm": {
         "weeklyDownloads": 205,
         "monthlyDownloads": 2254,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       },
       "github": {
         "repository": "skillre/dsh-plugin-work-dashboard",
         "stars": 0,
-        "measuredAt": "2026-12-30T21:20:36.673Z",
+        "measuredAt": "2026-12-31T02:39:57.203Z",
         "stale": false
       }
     }
